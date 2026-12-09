@@ -1,0 +1,86 @@
+LONELY ACCOUNTS 2.2.0 | WINDOWS X64
+
+ATUALIZACAO
+1. Feche as versoes anteriores do Lonely Accounts, inclusive na bandeja.
+2. Extraia este ZIP em uma nova pasta. Nao exclua os dados locais.
+3. Confira SHA256.txt e o codigo-fonte. Execute somente se confiar na origem.
+4. Abra LonelyAccounts.exe. A Visao geral sera a pagina inicial.
+
+VISAO GERAL
+- Lista com todos os perfis e barras de percentual UTILIZADO, fonte e data.
+- Pesquisa por nome/email e filtro de workspace. A lista agrupa por nome de
+  workspace; o vinculo oficial continua sendo por ID quando disponivel.
+- Duplo clique ou Abrir perfil leva a pagina Contas.
+- Atualizar CLI atual consulta exclusivamente o contexto autenticado no CLI.
+- A cor e o texto distinguem cotas administrativas, vencidas e indisponiveis.
+  O painel apresenta registros salvos, nao uma consulta simultanea ao vivo.
+- Os cartoes da lista de contas foram aumentados para evitar cortes de texto.
+
+RELATORIOS: IMPORTACAO EM LOTE
+1. No painel oficial Uso / Vagas de usuario de um workspace que voce tem
+   autorizacao para consultar, confira o nome e a data de referencia UTC.
+2. No Lonely Accounts, abra Relatorios e informe estes dois campos.
+3. Cole os dados em texto, ou use uma linha por membro:
+   pessoa@exemplo.com;49%;69%
+   Ordem: email;5 horas USADO;semanal USADO.
+   Aceita indisponivel, <1%, campos vazios, CSV com ponto e virgula e
+   texto rotulado de Semanal e 5 horas. Linhas coladas sem quebras sao
+   recuperadas quando inequivocas. Linhas ambiguas sao recusadas.
+4. Clique Revisar relatorio. O aplicativo mostra cada membro, os percentuais,
+   a data, o workspace e a indicacao NOVO/EXISTENTE. Corrija se necessario.
+5. Clique Confirmar importacao e confirme o resumo. Novos membros recebem
+   cadastros locais Business com nome sugerido pelo email, sem fazer login
+   ou alterar sessoes. Nenhum membro sem percentual ganha uma leitura zero.
+   Duplicatas exatas sao ignoradas; novas leituras do mesmo dia sao mantidas.
+6. Veja Historico > Relatorio administrativo ou Visao geral.
+   As cotas administrativas podem estar defasadas; a fonte e data aparecem.
+- Se o catalogo for salvo mas a gravacao de historico falhar, os novos
+  cadastros sao preservados e a importacao pode ser repetida.
+
+LEITURA DE IMAGEM (EXPERIMENTAL)
+- Salve o print do painel em PNG ou JPEG. Em Relatorios, clique Ler imagem.
+- O reconhecimento usa Windows.Media.Ocr local via Windows PowerShell.
+  Requer o recurso de OCR/idioma do Windows. Nada e enviado a terceiros.
+- Limite: 25 MB e 4096 pixels por lado, sujeito ao limite do OCR do Windows.
+- O texto extraido e apenas um rascunho editavel. Compare todos os emails e
+  percentuais com o print original. Se o alinhamento nao puder ser identificado,
+  o texto bruto aparece para correcao. Nenhuma imagem importa sem revisao.
+- O nome do workspace e a data de referencia permanecem de confirmacao manual.
+
+MONITORAMENTO OPCIONAL E BANDEJA
+- Configuracoes: escolha 5, 15, 30 ou 60 minutos; desativado por padrao.
+  Atualiza somente o contexto atual do CLI se estiver identificado. Se perder
+  a autenticacao ou ocorrer erro de leitura, confira a conta manualmente.
+- Alertas opcionais: quando uma leitura nova do contexto atual registrar
+  90% ou mais de uso de uma janela valida, uma notificacao local pode aparecer.
+  Nao ha alertas de outras contas para escolher uma cota ou trocar de sessao.
+- Minimizar a bandeja na Visao geral: clique no icone perto do relogio para
+  restaurar, ou clique com o botao direito para abrir/encerrar. Fechar a janela
+  encerra o app; nao instala servico, tarefa agendada nem inicio automatico.
+- O temporizador so existe enquanto o programa esta em execucao. Nao usa
+  nenhum agente para executar tarefas. Nao troca conta ou workspace.
+
+PRESERVACAO E SEGURANCA
+- Catalogo e historico mantem schema 1, em %LOCALAPPDATA%\LonelyAccounts\
+  profiles.dpapi e usage-history.dpapi. Backup pre-v2.2.0.bak e backups manuais.
+- Preferencias nao sensiveis (intervalo e alertas) em monitor-settings.json.
+- Fonte CLI com ID, relatorio administrativo e legado continuam separados.
+  Relatorio vinculado ao ID local + email/plano/workspace confirmado pelo
+  usuario, nao a um ID de organizacao verificado pelo servidor.
+- Nao atribui leituras legadas a workspaces Business por inferencia.
+- Limite de 20 mil leituras, sem exclusao automatica. Exportacoes CSV nao
+  sao criptografadas. Proteja os arquivos que contem dados dos membros.
+- Nao use versoes antigas sobre dados atualizados; restaure backups com o app
+  fechado se precisar voltar. Nao le tokens, cookies ou arquivos de outros apps.
+- Nao ha integracao automatica com todos os workspaces ou painel administrativo.
+  Nao foi encontrada uma API publica documentada para estes percentuais por
+  membro no Business. Use o painel oficial autorizado e importe o relatorio.
+- Executavel sem assinatura Authenticode. SHA256 verifica integridade, nao
+  confianca do fornecedor. Mantenha Defender e SmartScreen ativos.
+
+VALIDACAO
+44 testes de logica em Linux e detector de corridas Go aprovados. Executavel
+Windows amd64 e binario de testes Windows compilados. A interface, bandeja,
+notificacoes, Windows.Media.Ocr, DPAPI real e consulta a conta real nao foram
+executados neste ambiente. A compatibilidade do OCR e dos relatorios deve ser
+validada no Windows. Nenhum dado de conta do usuario esta incluido no ZIP.

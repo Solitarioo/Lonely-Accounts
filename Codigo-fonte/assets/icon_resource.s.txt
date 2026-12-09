@@ -1,0 +1,73 @@
+.section .rsrc,"dr"
+.p2align 2
+root:
+.long 0,0
+.short 0,0,0,2
+.long 3, (icons-root) + 0x80000000
+.long 14, (groups-root) + 0x80000000
+icons:
+.long 0,0
+.short 0,0,0,4
+.long 1, (lang1-root) + 0x80000000
+.long 2, (lang2-root) + 0x80000000
+.long 3, (lang3-root) + 0x80000000
+.long 4, (lang4-root) + 0x80000000
+groups:
+.long 0,0
+.short 0,0,0,1
+.long 1, (langgroup-root) + 0x80000000
+lang1:
+.long 0,0
+.short 0,0,0,1
+.long 1033, (entry1-root)
+lang2:
+.long 0,0
+.short 0,0,0,1
+.long 1033, (entry2-root)
+lang3:
+.long 0,0
+.short 0,0,0,1
+.long 1033, (entry3-root)
+lang4:
+.long 0,0
+.short 0,0,0,1
+.long 1033, (entry4-root)
+langgroup:
+.long 0,0
+.short 0,0,0,1
+.long 1033, (entrygroup-root)
+entry1:
+.rva data1
+.long end1-data1,0,0
+entry2:
+.rva data2
+.long end2-data2,0,0
+entry3:
+.rva data3
+.long end3-data3,0,0
+entry4:
+.rva data4
+.long end4-data4,0,0
+entrygroup:
+.rva datagroup
+.long endgroup-datagroup,0,0
+.p2align 2
+data1:
+.incbin "icon_1.bin"
+end1:
+.p2align 2
+data2:
+.incbin "icon_2.bin"
+end2:
+.p2align 2
+data3:
+.incbin "icon_3.bin"
+end3:
+.p2align 2
+data4:
+.incbin "icon_4.bin"
+end4:
+.p2align 2
+datagroup:
+.incbin "group.bin"
+endgroup:

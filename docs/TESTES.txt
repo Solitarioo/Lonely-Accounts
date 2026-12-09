@@ -1,0 +1,64 @@
+Lonely Accounts 2.2.0
+44 testes de logica (go test -count=1 ./...) aprovados.
+go test -race -count=1 ./... aprovado (Linux).
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags '-s -w -H=windowsgui' aprovado.
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go test -c aprovado (compilacao, nao execucao).
+
+Novos testes incluem:
+- Lote com e-mails concatenados, membros ausentes e duas janelas.
+- Rotulos mistos e percentuais indisponiveis.
+- Rejeicao de entradas invalidas e repetidas, sem mutar catalogo.
+- Cadastro local de membro sem leituras, sem inventar zero.
+- CSV normal com cabecalho e campo vazio; relatorio mais recente do mesmo dia.
+- Preferencias de monitoramento, exclusao de alertas antigos/administrativos.
+- OCR sintetico: alinhamento por coordenadas e fallback em caso de ambiguidade.
+
+Nao foram testados no Windows real: GUI, OCR WinRT, bandeja, notificacoes,
+DPAPI, interacao com Codex instalado. Os testes de OCR usam palavras e
+coordenadas sinteticas, nao o motor OCR do Windows.
+
+Lista de testes:
+TestBatchJoinedRowsAndCreatesMembers
+TestBatchMixedUnavailableAndNoCredentials
+TestBatchNoMutationOnBadInput
+TestBatchAllUnavailableKeepsMembership
+TestBatchNormalCSVAndLatestReportSameDay
+TestHistoryKeepsPreviousAccountAndPlan
+TestInvalidHistoryDoesNotOverwrite
+TestHistoryTwentyAccounts
+TestUsageStructuredResetAndWindows
+TestSameWorkspaceLabelSeparatePlans
+TestCSVExportSelectedHistory
+TestUnidentifiedQuotaNeverMislabeled
+TestImageDraftAlignsRows
+TestTwentyAndPersistence
+TestPlusTeamAndDuplicates
+TestWrongAndUnavailable
+TestMalformedCatalog
+TestReadOnlyProtocol
+TestProtocolError
+TestDraftFromAccount
+TestMatchesNeverMixPlusAndTeam
+TestCurrentUsageReadOnly
+TestUsageRejectsChangedAccount
+TestUsageUnavailableOrMismatch
+TestLegacyCatalogPreservesIDs
+TestMonitorPreferencesAndAlerts
+TestV2PageBounds
+TestV2QuotaCaptionExpired
+TestV2QuotaMissingAndAmbiguous
+TestV2CompactUsagePreservesHistoricalStatus
+TestReviewExpiredIsNotReplenished
+TestReviewAmbiguousWorkspaceScope
+TestReviewTimeAxis
+TestReviewScaleFitsTypicalWorkAreas
+TestReviewDuplicateWindowsPreserveLegacy
+TestReviewRecheckIdentityAfterUsageError
+TestReviewEditingProfileDoesNotMoveHistory
+TestWorkspaceSeparateAdminHistory
+TestWorkspaceReadIdentityAndBinding
+TestWorkspaceChangeDuringReadRejected
+TestReportPasteFromVisibleRows
+TestReportDuplicatesAndInvalidData
+TestReportLocalProfileNotTransferred
+TestAccountGroupsAndLegacy
